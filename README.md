@@ -180,7 +180,7 @@ Requires PHP 8.3+, Composer, and Node 22.9+. The database is SQLite
 ```
 cd web
 composer install
-npm install --legacy-peer-deps
+npm install
 cp .env.example .env && php artisan key:generate
 php artisan migrate
 php artisan instacart:import /path/to/Order_History.csv /path/to/Purchased_Items.csv

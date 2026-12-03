@@ -319,9 +319,7 @@ stock checks, checking newly added items). Remaining, roughly in order:
 5. **Watch real use** for the items under "What's still unverified".
 
 Leftovers: `web/CLAUDE.md` (Laravel Boost guidance) asks to install
-`laravel/boost`; not done, as it's unrelated to the work so far. The
-vite@8 / plugin-react peer-range mismatch (see Build-environment note)
-is still open.
+`laravel/boost`; not done, as it's unrelated to the work so far.
 
 Local state that is not in git (by design) and not backed up:
 `web/database/database.sqlite` (orders, items, lists, stock history; the
@@ -355,10 +353,13 @@ renders a page -- failed until it was added on 2026-10-04. Also on this
 Mac, `@rolldown/binding-darwin-arm64` came down empty (npm optional-deps
 bug); fixed locally with `npm install --no-save --legacy-peer-deps
 @rolldown/binding-darwin-arm64@1.2.12`.
-`npm install` needed `--legacy-peer-deps`: Breeze's installer pinned
-`vite@^8.0.0`, newer than `@vitejs/plugin-react@4.7.0`'s peer range --
-unresolved as of this writing, worth revisiting if a plugin-react bump
-fixes it cleanly.
+`npm install` used to need `--legacy-peer-deps`: Breeze's installer pinned
+`vite@^8.0.0`, newer than `@vitejs/plugin-react@4.7.0`'s peer range.
+Fixed 2026-12-02 by bumping plugin-react to `^5.2.0`, the first release
+that accepts Vite 8 (no 4.x does; 6.x is Vite-8-only with new optional
+peers, not needed). Plain `npm install` now works; the remaining
+`ERESOLVE overriding peer dependency` warnings come from the optional
+`@laravel/multiplex` (its `ink` wants React 19) and are harmless.
 
 ## Conventions
 
