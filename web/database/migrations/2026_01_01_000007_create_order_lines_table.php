@@ -27,7 +27,8 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->unique(['order_id', 'store_product_id', 'line_type', 'occurrence']);
+            // Explicit name: the generated one is 66 chars, over MySQL's 64-char identifier limit.
+            $table->unique(['order_id', 'store_product_id', 'line_type', 'occurrence'], 'order_lines_line_identity_unique');
         });
     }
 
